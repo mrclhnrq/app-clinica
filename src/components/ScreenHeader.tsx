@@ -13,7 +13,7 @@ export function ScreenHeader({ title, onBack, right }: ScreenHeaderProps) {
   return (
     <View style={styles.container}>
       {onBack && (
-        <Pressable onPress={onBack} hitSlop={10} style={styles.back}>
+        <Pressable onPress={onBack} hitSlop={10} style={styles.back} accessibilityRole="button" accessibilityLabel="Voltar">
           <Ionicons name="arrow-back" size={24} color={colors.primary} />
         </Pressable>
       )}
