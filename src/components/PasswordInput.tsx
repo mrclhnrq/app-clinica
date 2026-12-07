@@ -19,7 +19,12 @@ export function PasswordInput({ style, error, ...rest }: PasswordInputProps) {
         secureTextEntry={!visivel}
         {...rest}
       />
-      <Pressable onPress={() => setVisivel(!visivel)} hitSlop={8}>
+      <Pressable
+        onPress={() => setVisivel(!visivel)}
+        hitSlop={8}
+        accessibilityRole="button"
+        accessibilityLabel={visivel ? "Ocultar senha" : "Mostrar senha"}
+      >
         <Ionicons
           name={visivel ? "eye-off-outline" : "eye-outline"}
           size={22}

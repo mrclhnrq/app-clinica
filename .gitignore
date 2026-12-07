@@ -44,3 +44,7 @@ example
 /android
 
 /z_prototipo
+
+# relatório de cobertura dos testes
+coverage/
+resultado-testes.txt
