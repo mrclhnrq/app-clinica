@@ -1,12 +1,14 @@
-import { ESTOQUE_BAIXO_LIMITE, formatUnidades, nivelEstoque } from "@/utils/estoque";
+import { ESTOQUE_BAIXO_LIMITE, ESTOQUE_MEDIO_LIMITE, formatUnidades, nivelEstoque } from "@/utils/estoque";
 
 describe("nível de estoque", () => {
   test.each([
-    [-1, "zerado"],
-    [0, "zerado"],
+    [-1, "baixo"],
+    [0, "baixo"],
     [1, "baixo"],
     [ESTOQUE_BAIXO_LIMITE, "baixo"],
-    [ESTOQUE_BAIXO_LIMITE + 1, "ok"],
+    [ESTOQUE_BAIXO_LIMITE + 1, "medio"],
+    [ESTOQUE_MEDIO_LIMITE, "medio"],
+    [ESTOQUE_MEDIO_LIMITE + 1, "alto"],
   ])("quantidade %p = %s", (quantidade, nivel) => {
     expect(nivelEstoque(quantidade)).toBe(nivel);
   });

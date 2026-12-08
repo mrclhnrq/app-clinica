@@ -1,13 +1,14 @@
 import { StyleSheet, Text, View } from "react-native";
 import { colors, radius, spacing } from "@/constants/theme";
 
-export type TagTone = "success" | "neutral" | "info" | "danger";
+export type TagTone = "success" | "neutral" | "info" | "danger" | "warning";
 
 const TONES: Record<TagTone, { bg: string; text: string }> = {
   success: { bg: colors.successLight, text: colors.success },
   neutral: { bg: colors.neutralLight, text: colors.textMuted },
   info: { bg: colors.primaryLight, text: colors.primary },
   danger: { bg: colors.dangerLight, text: colors.danger },
+  warning: { bg: "#FFF9C4", text: "#A67C00" },
 };
 
 export function Tag({ label, tone = "neutral" }: { label: string; tone?: TagTone }) {

@@ -530,7 +530,7 @@ function OrderItemCard({ item, relations, disabled, onChange, onRemove }: {
       </View>
 
       <View style={styles.itemControls}>
-        <View style={styles.stepper}>
+        {isProduct(item) && <View style={styles.stepper}>
           <Pressable
             onPress={() => onChange({ ...item, quantidade: Math.max(1, item.quantidade - 1) })}
             disabled={disabled || item.quantidade <= 1}
@@ -550,7 +550,7 @@ function OrderItemCard({ item, relations, disabled, onChange, onRemove }: {
           >
             <Ionicons name="add" size={18} color={colors.primary} />
           </Pressable>
-        </View>
+        </View>}
 
         <View style={styles.discountBox}>
           <TextInput

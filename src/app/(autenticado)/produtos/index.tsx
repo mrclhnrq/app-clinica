@@ -26,7 +26,7 @@ export default function ProdutosListagem() {
       onRecarregar={recarregar}
       onAdicionar={() => router.push("/produtos/novo")}
       renderCard={(p) => {
-        const emAlerta = p.ativo && nivelEstoque(p.estoque) !== "ok";
+        const emAlerta = p.ativo && nivelEstoque(p.estoque) === "baixo";
         return (
           <ItemCard
             title={p.nome}
