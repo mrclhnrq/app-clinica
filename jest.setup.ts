@@ -12,6 +12,9 @@ jest.mock("expo-router", () => {
     back: jest.fn(),
     navigate: jest.fn(),
     canGoBack: jest.fn(() => true),
+    dismissAll: jest.fn(),
+    dismiss: jest.fn(),
+    setParams: jest.fn(),
   };
   return {
     router,
@@ -21,6 +24,11 @@ jest.mock("expo-router", () => {
     Link: ({ children }: { children: unknown }) => children,
     Slot: () => null,
     Stack: Object.assign(() => null, { Screen: () => null }),
+    Tabs: Object.assign(({ children }: { children?: unknown }) => children ?? null, { Screen: () => null }),
+    Redirect: ({ href }: { href: string }) => {
+      const { Text } = require("react-native");
+      return React.createElement(Text, null, `redirect:${href}`);
+    },
   };
 });
 
