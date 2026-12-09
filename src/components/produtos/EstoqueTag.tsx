@@ -2,9 +2,9 @@ import { Tag, TagTone } from "@/components/Tag";
 import { NivelEstoque, nivelEstoque } from "@/utils/estoque";
 
 const ROTULOS: Record<NivelEstoque, { label: string; tone: TagTone }> = {
-  ok: { label: "Em Estoque", tone: "info" },
-  baixo: { label: "Estoque Baixo", tone: "danger" },
-  zerado: { label: "Sem Estoque", tone: "danger" },
+  baixo: { label: "Baixo", tone: "danger" },
+  medio: { label: "Médio", tone: "warning" },
+  alto: { label: "Alto", tone: "success" },
 };
 
 export function EstoqueTag({ estoque }: { estoque: number }) {

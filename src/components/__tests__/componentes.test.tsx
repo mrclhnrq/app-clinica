@@ -99,9 +99,10 @@ describe("etiquetas", () => {
   });
 
   test.each([
-    [20, "Em Estoque"],
-    [3, "Estoque Baixo"],
-    [0, "Sem Estoque"],
+    [20, "Alto"],
+    [6, "Médio"],
+    [3, "Baixo"],
+    [0, "Baixo"],
   ])("EstoqueTag com %p unidades mostra %s", async (estoque, texto) => {
     await render(<EstoqueTag estoque={estoque} />);
     expect(screen.getByText(texto)).toBeOnTheScreen();
