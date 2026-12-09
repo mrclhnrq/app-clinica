@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
-import { router } from "expo-router";
+import { useCallback } from "react";
+import { router, useFocusEffect } from "expo-router";
 import { ItemCard } from "@/components/ItemCard";
 import { ListagemCadastro } from "@/components/ListagemCadastro";
 import { StatusTag } from "@/components/StatusTag";
@@ -12,10 +13,20 @@ import { Button } from "@/components/Button";
 
 export default function ProdutosListagem() {
   const { produtos, carregando, erro, recarregar } = useProdutos();
+  const atualizarProdutos = useCallback(() => {
+    void recarregar().catch((error: unknown) => {
+      console.error("Não foi possível atualizar o estoque exibido.", error);
+    });
+  }, [recarregar]);
+
+  useFocusEffect(useCallback(() => {
+    atualizarProdutos();
+  }, [atualizarProdutos]));
 
   return (
     <View style={styles.container}>
       <Button title="Importar nota fiscal" variant="secondary" onPress={() => router.push("/notas/captura")} style={styles.importar} />
+      {erro && produtos.length > 0 && <Text accessibilityRole="alert" style={styles.erro}>{erro}</Text>}
       <ListagemCadastro
       titulo="Produtos"
       placeholderBusca="Buscar produtos..."
@@ -23,7 +34,7 @@ export default function ProdutosListagem() {
       itens={produtos}
       carregando={carregando}
       erro={erro}
-      onRecarregar={recarregar}
+      onRecarregar={atualizarProdutos}
       onAdicionar={() => router.push("/produtos/novo")}
       renderCard={(p) => {
         const emAlerta = p.ativo && nivelEstoque(p.estoque) === "baixo";
@@ -51,6 +62,7 @@ export default function ProdutosListagem() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   importar: { marginHorizontal: 16 },
+  erro: { ...typography.small, color: colors.danger, marginHorizontal: 16, marginBottom: 8 },
   quantidade: { ...typography.small, fontWeight: "700", color: colors.text },
   alerta: { color: colors.danger },
 });
